@@ -143,11 +143,9 @@ This allows access to the library from other devices connected to the same netwo
 
 ## Project status
 
-The Flask web interface, scheduled automation and Tailscale access have
-been tested.
+The Flask web interface, scheduled automation and remote private access have been tested.
 
-The WS2812B LED control requires additional hardware permissions. The
-following error was observed:
+The WS2812B LED control requires additional hardware permissions. The following error was observed:
 
 ```text
 ws2811_init failed with code -9 (Failed to create mailbox device)
@@ -191,12 +189,9 @@ permissions.
 
   ## Security
 
-The web server is intended for use on a private home network. It is not
-intended to be exposed directly to the Internet.
+The web server is intended for use on a private home network. It is not intended to be exposed directly to the Internet.
 
-For remote access, the service can be made available through a private
-network solution. The public repository does not include private network
-addresses, credentials or configuration details.
+For remote access, the service can be made available through a private network solution. The public repository does not include private network addresses, credentials or configuration details.
 
 ## Authorship
 
