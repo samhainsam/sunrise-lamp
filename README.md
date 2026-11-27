@@ -126,9 +126,6 @@ The program displays information in the terminal and starts the web server.
 4. Use the controls to turn on, off, or adjust the intensity.
 5. Access Kavita from its local address to read your books.
 
-<img width="4284" height="5712" alt="IMG_9051" src="https://github.com/user-attachments/assets/7bfc5bf1-e4b5-472e-8c8e-fbf7e9a210f5" />
-
-
 ## Automation
 
 The program includes two daily automations:
