@@ -137,6 +137,17 @@ The program will display information on the terminal and start the web server.
 4. Use the controls to turn on, off, or adjust the intensity.
 5. Access Kavita from its local address to read your books.
 
+## Automation
+
+The program includes two daily automations:
+
+| Function | Time | Duration | Result |
+
+|---|---:|----:||--|
+
+| Automatic dawn | 06:45 | 30 minutes | The light gradually increases and stays on |
+| Automatic sunset | 19:30 | 30 minutes | The light gradually decreases and turns off |
+
 ## Kavita
 
 In addition to the lamp, I installed **Kavita** on the Raspberry Pi to create a personal reading server. Kavita is a self-hosted platform for organizing and reading books, comics and manga in different formats. 
@@ -146,13 +157,15 @@ This allows access to the library from other devices connected to the same netwo
 ## Learning
 
 - Basic administration of Raspberry Pi OS from the terminal.
-- Python programming to control hardware using GPIO.
-- Creation of a local web server.
+- Python programming to control a WS2812B LED strip.
+- Creating a local web server with Flask.
+- Use of threads for scheduled automations.
 - Connecting devices to a Wi-Fi network.
 - Installation and configuration of self-hosted services.
+- Use of a virtual environment to manage dependencies.
 - Hardware and software debugging.
+- Welding and connection of LED strips.
 - Technical documentation and organization of a project.
-- Soldering and connecting correctly the LED strips into each other and then to the Raspberry Pi so it showed properly on the programming. 
 
 ## Problems encountered
 
@@ -160,11 +173,15 @@ This allows access to the library from other devices connected to the same netwo
 2.The intensity of the LED did not respond as expected
 3.The web server stopped responding
 4.Kavita was not accessible from another device
+5. Python did not allow to install dependencies directly without a virtual environment
 
 ## Applied solutions
 
-- [Explan how you solved each problem]
-
+- I checked the network settings and the Wi-Fi connection.
+- I adjusted the LED strip settings and brightness control.
+- I restarted the server and checked the active processes.
+- I checked the Kavita settings and access from the local network.
+- I created a virtual Python environment to install and isolate dependencies.
 - [Add screenshots of the terminal, code or web interface]
 
   ## Security
@@ -179,4 +196,4 @@ Thanks to [your husband's name] for his support in soldering and connecting prop
 
 ## License
 
-[MIT or other license, or "Personal project; free use with attribution."]
+GNU General Public License v3.0
