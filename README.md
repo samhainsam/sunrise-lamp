@@ -10,7 +10,7 @@ scheduled automation have been tested; LED hardware permissions are still being 
 
 Create a lamp that simulates a gradual sunrise to facilitate the wake up, with remote control from a browser and without depending on external applications.
 
-## Functionalities
+## Features
 
 - On and off the lamp from a local website.
 - Daily automatic dawn of 30 minutes.
