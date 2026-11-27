@@ -125,7 +125,8 @@ The program displays information in the terminal and starts the web server.
 1. Connect the lamp to the power supply.
 2. Wait for the Raspberry Pi to connect to the network.
 3. Open the lamp’s local web address in a browser.
-4. Use the controls to turn on, off, or adjust the intensity.
+4. Use the controls to turn the lamp on or off, adjust brightness, change
+   colour or start the available modes.
 5. Access Kavita from its local address to read your books.
 
 ## Automation
@@ -145,17 +146,30 @@ This allows access to the library from other devices connected to the same netwo
 
 ## Project status
 
-The Flask web interface, scheduled automation and remote private access have been tested.
+The Flask web interface and scheduled automation have been tested.
 
-The WS2812B LED control requires additional hardware permissions. The following error was observed:
+The WS2812B LED control requires additional hardware permissions. The
+following error was observed:
 
 ```text
 ws2811_init failed with code -9 (Failed to create mailbox device)
 ```
 
-This issue is being investigated by reviewing GPIO and video group
-permissions.
+This issue is being investigated by reviewing GPIO and video group permissions.
 
+## Future improvements
+
+- Add a 1000 µF capacitor across the LED strip power input.
+- Add a 330–470 Ω resistor in series with the LED data line.
+- Add a 74AHCT125 level shifter if required for reliable data transmission.
+- Add an HDC1080 temperature and humidity sensor.
+- Add authentication to the web interface.
+- Move schedules and configuration values to a separate configuration file.
+- Improve thread management and effect stopping.
+- Add a status panel showing the current colour, brightness and schedule.
+- Add authentication and regular updates for Kavita.
+- Configure automatic backups for the Kavita configuration and library.
+  
 ## Learning
 
 - Basic Raspberry Pi OS administration from the terminal.
