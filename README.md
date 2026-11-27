@@ -178,6 +178,21 @@ This allows access to the library from other devices connected to the same netwo
 
 The web server and Kavita are designed for use on a local network.
 
+## Project status
+
+The Flask web interface, scheduled automation and Tailscale access have
+been tested.
+
+The WS2812B LED control requires additional hardware permissions. The
+following error was observed:
+
+```text
+ws2811_init failed with code -9 (Failed to create mailbox device)
+```
+
+This issue is being investigated by reviewing GPIO and video group
+permissions.
+
 ## Authorship
 
 Project developed mainly by samhainsam.
