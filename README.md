@@ -131,10 +131,8 @@ The program displays information in the terminal and starts the web server.
 The program includes two daily automations:
 
 | Function | Time | Duration | Result |
-
-|---|---:|----:||--|
-
-| Automatic dawn | 06:45 | 30 minutes | The light gradually increases and stays on |
+|---|---:|---:|---|
+| Automatic sunrise | 06:45 | 30 minutes | The light gradually increases and stays on |
 | Automatic sunset | 19:30 | 30 minutes | The light gradually decreases and turns off |
 
 ## Kavita
