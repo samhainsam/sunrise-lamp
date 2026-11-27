@@ -142,7 +142,7 @@ The program includes two daily automations:
 
 In addition to the lamp, I installed **Kavita** on the Raspberry Pi to create a personal reading server. Kavita is a self-hosted platform for organizing and reading books, comics and manga in different formats. 
 
-This allows access to the library from other devices connected to the same network, without relying on external services.
+Kavita is configured to listen only on the Raspberry Pi’s local interface. Remote access can be provided through a private network solution, without exposing the service directly to the Internet.
 
 ## Project status
 
