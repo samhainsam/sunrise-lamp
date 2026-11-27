@@ -2,7 +2,9 @@
 
 Programmable sunrise and sunset lamp developed with **Python 3** on a **Raspberry Pi 3 Model B+**. It controls a WS2812B LED strip through a local web interface and automates a daily sunrise and sunset.
 
-The project was designed, assembled, programmed and tested mainly by me. It includes system configuration, terminal-based Python programming, a Flask web server, LED control, scheduled automation and the installation of Kavita as a personal book server.
+
+The project was designed, assembled and programmed mainly by me. The web interface and
+scheduled automation have been tested; LED hardware permissions are still being reviewed. It includes system configuration, terminal-based Python programming, a Flask web server, LED control, scheduled automation and the installation of Kavita as a personal book server.
 
 ## Objective
 
