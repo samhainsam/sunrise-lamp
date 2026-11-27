@@ -1,9 +1,8 @@
 # sunriselamp
 
-Programmable sunrise and sunset lamp developed with **Python 3** in a **Raspberry Pi 3 Model B+**. Allows you to control an LED strip
-WS2812B from a local web interface and automates a sunrise and a daily sunset.
+Programmable sunrise and sunset lamp developed with **Python 3** on a **Raspberry Pi 3 Model B+**. It controls a WS2812B LED strip through a local web interface and automates a daily sunrise and sunset.
 
-The project was designed, assembled, programmed and tested mainly by me. It includes system configuration, programming from the terminal, the creation of a web server with Flask and the installation of kavita as a personal book server.
+The project was designed, assembled, programmed and tested mainly by me. It includes system configuration, terminal-based Python programming, a Flask web server, LED control, scheduled automation and the installation of Kavita as a personal book server.
 
 ## Objective
 
@@ -17,10 +16,10 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Sunrise and sunset manuals from the web interface.
 - Brightness control.
 - Color and brightness selection in standard mode.
-- Reading modes, relaxation and rainbow effect.
+- Reading, relaxation, rainbow and theatre-chase modes.
 - Quick sunrise and sunset demos.
-- Installation of Kavita to access a personal library of books from other devices on the network.
-- 
+- Kavita installation to access a personal book library from other devices on the network.
+  
 ## Used hardware
 
 - Raspberry Pi 3 Model B+
@@ -29,7 +28,6 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Cables
 - microSD card
 
-The Raspberry Pi 3B+ includes a 40-pin GPIO connector, dual Wi-Fi band and support for Python programming. 
 The LED strip is connected to the GPIO18 of the Raspberry Pi.
 
 ## Software used
@@ -45,20 +43,20 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
 ## How it works
 
 1. The Raspberry Pi 3B+ connects to the Wi-Fi network.
-2. The program controls the WS2812B LED strip through the library `rpi_ws281x`.
+2. The program controls the WS2812B LED strip using the `rpi_ws281x` library.
 3. Flask serves a local web interface on port 5000.
-4. From the browser you can send commands to turn on, turn off, regulate the brightness, change the color or start the available modes.
-5. Two threads in Python check the time and automatically launch the sunrise at 06:45 and sunset at 19:30.
-6. Kavita is installed on the same Raspberry Pi to consult books from other devices connected to the network.
-
+4. From a browser, you can send commands to turn the lamp on or off,
+   adjust brightness, change colour or start the available modes.
+5. Two Python threads check the time and automatically start the sunrise at 06:45 and the sunset at 19:30.
+6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
+   
 ## Repository structure
-
-```text
 
 ```text
 sunrise-lamp/
 ├── app.py
 ├── leds.py
+├── config.py
 ├── templates/
 │   └── index.html
 ├── README.md
@@ -67,73 +65,62 @@ sunrise-lamp/
     ├── wiring.jpg
     └── web_interface.png
 ```
+
 ## Installation
 
 ### 1. Prepare the Raspberry Pi
 
 1. Install Raspberry Pi OS on a microSD card.
-
 2. Connect the Raspberry Pi to the Wi-Fi network.
-
 3. Update the system:
 
 ```bash
-
-Sudo apt update && sudo apt upgrade -y
-
+sudo apt update && sudo apt upgrade -y
 ```
 
 4. Install Python and pip:
 
 ```bash
-
-Sudo apt install python3 python3-pip -y
-
+sudo apt install python3 python3-pip -y
 ```
+
 ### 2. Create a virtual environment
 
-During the installation I found that the system did not allow to install the dependencies of Python directly. I created a virtual environment to isolate the dependencies of the project:
+During installation, I found that the system did not allow Python
+dependencies to be installed directly. I created a virtual environment to
+isolate the project dependencies:
 
 ```bash
-
-Python3 -m venv venv
-
-Source venv/bin/activate
-
+python3 -m venv ws2812-env
+source ~/ws2812-env/bin/activate
 ```
 
 ### 3. Install dependencies
 
 ```bash
-
-Pip install flask rpi_ws281x
-
-### 2. Set up the project
-
-Copy the configuration template:
-
-```bash
-
-Cp config_example.py config.py
-
+pip install flask rpi_ws281x
 ```
 
-Edit `config.py` with GPIO pins, maximum intensity and schedules that you want to use.
+### 4. Configure the project
 
-### 3. Run the lamp
+Create or edit `config.py` to set the LED configuration and automation
+schedules.
+
+### 5. Run the lamp
 
 ```bash
-
-Python3 sunrise_lamp.py
-
+cd ~/sunrise-lamp
+source ~/ws2812-env/bin/activate
+python3 app.py
 ```
-The program will display information on the terminal and start the web server.
+
+The program displays information in the terminal and starts the web server.
 
 ## Use
 
 1. Connect the lamp to the power supply.
 2. Wait for the Raspberry Pi to connect to the network.
-3. Open `http://DIRECCION_IP_DE_LA_RASPBERRY` in a browser.
+3. Open `http://RASPBERRY'S IP` in a browser.
 4. Use the controls to turn on, off, or adjust the intensity.
 5. Access Kavita from its local address to read your books.
 
@@ -156,37 +143,40 @@ This allows access to the library from other devices connected to the same netwo
 
 ## Learning
 
-- Basic administration of Raspberry Pi OS from the terminal.
+- Basic Raspberry Pi OS administration from the terminal.
 - Python programming to control a WS2812B LED strip.
 - Creating a local web server with Flask.
-- Use of threads for scheduled automations.
+- Using threads for scheduled automation.
 - Connecting devices to a Wi-Fi network.
-- Installation and configuration of self-hosted services.
-- Use of a virtual environment to manage dependencies.
+- Installing and configuring self-hosted services.
+- Using a virtual environment to manage dependencies.
 - Hardware and software debugging.
-- Welding and connection of LED strips.
-- Technical documentation and organization of a project.
+- Soldering and connecting LED strips.
+- Technical documentation and project organisation.
 
 ## Problems encountered
 
-1.The Raspberry Pi did not connect correctly to Wi-Fi
-2.The intensity of the LED did not respond as expected
-3.The web server stopped responding
-4.Kavita was not accessible from another device
-5. Python did not allow to install dependencies directly without a virtual environment
-
+1. The Raspberry Pi did not connect correctly to Wi-Fi.
+2. The LED intensity did not respond as expected.
+3. The web server stopped responding.
+4. Kavita was not accessible from another device.
+5. Python did not allow dependencies to be installed directly without a
+   virtual environment.
+6. The WS2812B library required additional hardware permissions.
+   
 ## Applied solutions
 
-- I checked the network settings and the Wi-Fi connection.
-- I adjusted the LED strip settings and brightness control.
-- I restarted the server and checked the active processes.
-- I checked the Kavita settings and access from the local network.
-- I created a virtual Python environment to install and isolate dependencies.
+- Checked network settings and Wi-Fi connection.
+- Adjusted LED strip settings and brightness control.
+- Restarted the server and checked active processes.
+- Checked Kavita settings and access from the local network.
+- Created a Python virtual environment to install and isolate dependencies.
+- Reviewed user groups and hardware permissions for GPIO access.
 - [Add screenshots of the terminal, code or web interface]
 
   ## Security
 
-The web server and Kavita are designed for use on a local network. They shouldn't be exposed directly to the Internet without additional measures, such as authentication, strong passwords, HTTPS and regular updates.
+The web server and Kavita are designed for use on a local network.
 
 ## Authorship
 
