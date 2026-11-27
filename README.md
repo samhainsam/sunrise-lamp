@@ -12,7 +12,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 
 ## Features
 
-- On and off the lamp from a local website.
+- Turn the lamp on and off from a local server.
 - Daily automatic dawn of 30 minutes.
 - Daily automatic sunset of 30 minutes.
 - Sunrise and sunset manuals from the web interface.
@@ -22,7 +22,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Quick sunrise and sunset demos.
 - Kavita installation to access a personal book library from other devices on the network.
   
-## Used hardware
+## Hardware
 
 - Raspberry Pi 3 Model B+
 - LED strip WS2812B, 32 LEDs in four modules of 8 LEDs
@@ -122,7 +122,7 @@ The program displays information in the terminal and starts the web server.
 
 1. Connect the lamp to the power supply.
 2. Wait for the Raspberry Pi to connect to the network.
-3. Open `http://RASPBERRY'S IP` in a browser.
+3. Open the lamp’s local web address in a browser.
 4. Use the controls to turn on, off, or adjust the intensity.
 5. Access Kavita from its local address to read your books.
 
@@ -194,7 +194,12 @@ permissions.
 
   ## Security
 
-The web server and Kavita are designed for use on a local network.
+The web server is intended for use on a private home network. It is not
+intended to be exposed directly to the Internet.
+
+For remote access, the service can be made available through a private
+network solution. The public repository does not include private network
+addresses, credentials or configuration details.
 
 ## Authorship
 
