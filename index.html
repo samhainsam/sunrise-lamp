@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sunrise Lamp</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #ffe866;
+            color: #b366ff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .buttons {
+            width: min(320px, 90vw);
+           margin: 0 auto;
+            background: rgba(255, 255, 255, 0.35);
+            padding: 18px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        button {
+            width: min(300px, 85vw);
+            min-height:65px;
+            background: #cc99ff;
+            color: #0d001a;
+            border: 2px solid #555;
+            padding: 18px 15px;
+            margin: 0px;
+            font-size: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #cc99ff;
+            border-color: #777;
+        }
+        .controls {
+            width: min(320px, 90vw);
+            margin: 30px auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .control {
+            width: min(320px, 90vw);
+            background: rgba(255, 255, 255, 0.35);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .control label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #4b0082;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 35px;
+            accent-color: #b366ff;
+        }
+
+        .color-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .color-dot {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #555;
+            cursor: pointer;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.1);
+        }
+        .status {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌅 Sunrise Lamp 🌇</h1>
+<div class="buttons">
+    <button onclick="fetch('/on')"> Encender ☀️  </button>
+    <button onclick="fetch('/off')"> Apagar 😴 </button>
+    <button onclick="fetch('/sunrise')"> Amanecer (30 min)🌞 </button>
+    <button onclick="fetch('/sunset')"> Atardecer (30 min)🌙 </button>
+    <button onclick="fetch('/fun')"> Modo divertido 🎉 </button>
+    <button onclick="fetch('/theater')"> Modo cine 🎬 </button>
+    <button onclick="fetch('/reading')"> Lectura 📖 </button>
+    <button onclick="fetch('/relax')"> Relax 🧘‍♀️</button>
+</div>
+<div class="controls">
+    <div class="control">
+        <label>💡 Brillo</label>
+        <button onclick="fetch('/brightness/down')">− Bajar</button>
+        <button onclick="fetch('/brightness/up')">+ Subir</button>
+    </div>
+
+    <div class="control">
+        <label>🎨 Modo estándar</label>
+
+        <div class="color-row">
+            <div class="color-dot" style="background:#ff9b3d" onclick="setColor(255,155,61)"></div>
+            <div class="color-dot" style="background:#ffd166" onclick="setColor(255,209,102)"></div>
+            <div class="color-dot" style="background:#ffffff" onclick="setColor(255,255,255)"></div>
+            <div class="color-dot" style="background:#b366ff" onclick="setColor(179,102,255)"></div>
+            <div class="color-dot" style="background:#66d9ff" onclick="setColor(102,217,255)"></div>
+        </div>
+
+        <label for="brightness">Brillo</label>
+        <input type="range" id="brightness" min="0" max="255" value="180">
+
+        <button onclick="applyStandard()">Aplicar color y brillo</button>
+    </div>
+
+    <div class="control">
+        <label>🎬 Demos</label>
+        <button onclick="fetch('/sunrise-demo')">Demo amanecer ⏩</button>
+        <button onclick="fetch('/sunset-demo')">Demo atardecer ⏩</button>
+    </div>
+</div>
+    <p class="status">
+    💌  Hecho con amor 💌<br>
+      🩷🩷🩷🩷🩷
+    </p>
+
+    <script>
+    function setColor(r, g, b) {
+        const brightness = document.getElementById('brightness').value;
+        fetch(`/standard?r=${r}&g=${g}&b=${b}&brightness=${brightness}`);
+    }
+
+    function applyStandard() {
+        const brightness = document.getElementById('brightness').value;
+        fetch(`/standard?r=255&g=200&b=150&brightness=${brightness}`);
+    }
+
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            console.log("Botón presionado:", btn.textContent);
+        });
+    });
+</script>
+</body>
+</html>
+
