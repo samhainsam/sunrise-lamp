@@ -1,4 +1,4 @@
-# sunriselamp
+# Sunrise Lamp
 
 Programmable sunrise and sunset lamp developed with **Python 3** on a **Raspberry Pi 3 Model B+**. It controls a WS2812B LED strip through a local web interface and automates a daily sunrise and sunset.
 
