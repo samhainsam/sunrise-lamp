@@ -146,7 +146,7 @@ In addition to the lamp, I installed **Kavita** on the Raspberry Pi to create a 
 
 Kavita is configured to listen only on the Raspberry Pi’s local interface. Remote access can be provided through a private network solution, without exposing the service directly to the Internet.
 
-<img width="400" height="800" alt="IMG_9270" src="https://github.com/user-attachments/assets/e2d1c8c7-f806-4015-a4eb-5cb3c63e3b82" />
+<img width="400" height="700" alt="IMG_9270" src="https://github.com/user-attachments/assets/e2d1c8c7-f806-4015-a4eb-5cb3c63e3b82" />
 
 
 ## Project status
