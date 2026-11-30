@@ -53,7 +53,9 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
    adjust brightness, change colour or start the available modes.
 5. Two Python threads check the time and automatically start the sunrise at 06:45 and the sunset at 19:30.
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
-   
+
+   <img width="4000" height="4000" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
+
 ## Repository structure
 
 ```text
