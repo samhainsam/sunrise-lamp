@@ -223,6 +223,11 @@ Project developed mainly by samhainsam.
 
 Thanks to [my husband](https://github.com/idrode) for his support in soldering and connecting properly into the GPIO's the first batch.
 
+## Credits
+
+- HDC1080 MicroPython driver: [mcauser/micropython-hdc1080](https://github.com/mcauser/micropython-hdc1080)
+- Kavita: [kavitareader](https://kavitareader.com/)
+
 ## License
 
 GNU General Public License v3.0
