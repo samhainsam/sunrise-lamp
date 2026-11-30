@@ -221,7 +221,7 @@ For remote access, the service can be made available through a private network s
 
 Project developed mainly by samhainsam.
 
-Thanks to [your husband's name] for his support in soldering and connecting properly into the GPIO's the first batch.
+Thanks to [my husband](https://github.com/idrode) for his support in soldering and connecting properly into the GPIO's the first batch.
 
 ## License
 
