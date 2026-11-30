@@ -223,6 +223,12 @@ Project developed mainly by samhainsam.
 
 Thanks to [my husband](https://github.com/idrode) for his support in soldering and connecting properly into the GPIO's the first batch.
 
+## Project story
+
+You can read more about the process and see additional photos here:
+
+[Another day, another project — Ko-fi](https://ko-fi.com/post/woooo-woooo-Im-excited-M8P528U65T)
+
 ## Credits
 
 - HDC1080 MicroPython driver: [mcauser/micropython-hdc1080](https://github.com/mcauser/micropython-hdc1080)
