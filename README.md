@@ -131,7 +131,7 @@ The program displays information in the terminal and starts the web server.
    colour or start the available modes.
 5. Access Kavita from its local address to read your books.
 
-<img width="400" height="700" alt="IMG_9268" src="https://github.com/user-attachments/assets/4684e874-b938-487e-b79f-019fe5778292" />
+<img width="400" height="700" alt="IMG_9290" src="https://github.com/user-attachments/assets/cc8af8d5-3499-4e21-b885-d73a279f235c" />
 
 
 ## Automation
