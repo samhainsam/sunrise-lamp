@@ -29,7 +29,8 @@ from leds import (
     _current_color,
    _current_brightness,
 )
-app = Flask(__name__)
+app = Flask(__name__, static_url_path="/lamp-static")
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 from config import (
     AUTO_SUNRISE_HOUR,
     AUTO_SUNRISE_MINUTE,
