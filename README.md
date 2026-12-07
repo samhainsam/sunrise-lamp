@@ -234,6 +234,8 @@ You can read more about the process and see additional photos here:
 - HDC1080 MicroPython driver: [mcauser/micropython-hdc1080](https://github.com/mcauser/micropython-hdc1080)
 - Kavita: [kavitareader](https://kavitareader.com/)
 - Background artwork and visual design by [samhainsam](https://samhainsam.art)
+- Images are original artwork created for this project.
+- Please do not reuse or redistribute them without permission.
 
 ## License
 
