@@ -10,9 +10,33 @@
             color: #b366ff;
             text-align: center;
             padding: 40px 20px;
+           
+            background-image:
+                linear-gradient(
+                    rgba(255, 214, 232, 0.45),
+                    rgba(255, 214, 232, 0.45)
+                ),
+                url("/lamp-static/images/YOU_IMAGE.jpg");
+            background-size: contain;
+            background-position: center;
+            background-repeat: repeat;
+            background-attachment: scroll;
         }
+        .title-card {
+            width: min(420px, 92vw);
+            margin: 0 auto 30px auto;
+            padding: 20px 22px;
+            background: #cc99ff;
+            color: #0d001a;
+            border: 2px solid #555;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+
         h1 {
-            margin-bottom: 30px;
+            margin: 0;
+            font-size: 2rem;
+            color: #0d001a;
         }
         .buttons {
             width: min(320px, 90vw);
@@ -26,21 +50,29 @@
             gap: 14px;
         }
         button {
-            width: min(300px, 85vw);
-            min-height:65px;
+            width: min(340px, 88vw);
+            min-height:72px;
             background: #cc99ff;
             color: #0d001a;
             border: 2px solid #555;
-            padding: 18px 15px;
+            padding: 20px 18px;
             margin: 0px;
-            font-size: 20px;
-            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            border-radius: 14px;
             cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
         }
         button:hover {
-            background: #cc99ff;
+            background: #d9aaff;
             border-color: #777;
+            transform: translateY(-2px);
         }
+
+        button:active {
+            transform: translateY(0);
+        }
+
         .controls {
             width: min(320px, 90vw);
             margin: 30px auto 0;
@@ -96,7 +128,9 @@
     </style>
 </head>
 <body>
-    <h1>🌅 Sunrise Lamp 🌇</h1>
+    <header class="title-card">
+        <h1>🌅 Sunrise Lamp 🌇</h1>
+    </header>
 <div class="buttons">
     <button onclick="fetch('/on')"> Encender ☀️  </button>
     <button onclick="fetch('/off')"> Apagar 😴 </button>
@@ -162,4 +196,3 @@
 </script>
 </body>
 </html>
-
