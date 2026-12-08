@@ -67,9 +67,6 @@ sunrise-lamp/
 │   └── index.html
 ├── README.md
 └── images/
-    ├── lamp.jpg
-    ├── wiring.jpg
-    └── web_interface.png
 ```
 
 ## Installation
