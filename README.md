@@ -162,19 +162,6 @@ ws2811_init failed with code -9 (Failed to create mailbox device)
 
 This issue is being investigated by reviewing GPIO and video group permissions.
 
-## Future improvements
-
-- Add a 1000 µF capacitor across the LED strip power input.
-- Add a 330–470 Ω resistor in series with the LED data line.
-- Add a 74AHCT125 level shifter if required for reliable data transmission.
-- Add an HDC1080 temperature and humidity sensor.
-- Add authentication to the web interface.
-- Move schedules and configuration values to a separate configuration file.
-- Improve thread management and effect stopping.
-- Add a status panel showing the current colour, brightness and schedule. → done, see [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard)
-- Add authentication and regular updates for Kavita.
-- Configure automatic backups for the Kavita configuration and library.
-  
 ## Learning
 
 - Basic Raspberry Pi OS administration from the terminal.
@@ -187,7 +174,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Hardware and software debugging.
 - Soldering and connecting LED strips.
 - Technical documentation and project organisation.
-- - Why long `sleep()` calls drift when the system clock jumps, and how to poll the real clock instead.
+- Why long `sleep()` calls drift when the system clock jumps, and how to poll the real clock instead.
 - Raspberry Pi has no RTC: after a power loss it boots with a stale time until NTP syncs.
 - Writing systemd services with `time-sync.target` and `systemd-time-wait-sync.service`.
 - Replacing `@reboot` cron jobs with proper services.
@@ -203,7 +190,6 @@ This issue is being investigated by reviewing GPIO and video group permissions.
    virtual environment.
 6. The WS2812B library required additional hardware permissions.
 7. After unplugging the Pi, the automatic sunrise/sunset fired about 1.5 hours late.
-8. Replaced the two long-sleep threads with one loop that compares the real clock every 15 s (`auto_loop`) and runs each event once per day.
    
 ## Applied solutions
 
@@ -213,12 +199,25 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Checked Kavita settings and access from the local network.
 - Created a Python virtual environment to install and isolate dependencies.
 - Reviewed user groups and hardware permissions for GPIO access.
+- Replaced the two long-sleep threads with one loop that compares the real clock every 15 s (`auto_loop`) and runs each event once per day.
+
+## Future improvements
+
+- Add a 1000 µF capacitor across the LED strip power input.
+- Add a 330–470 Ω resistor in series with the LED data line.
+- Add a 74AHCT125 level shifter if required for reliable data transmission.
+- Add an HDC1080 temperature and humidity sensor.
+- Add authentication to the web interface.
+- Move schedules and configuration values to a separate configuration file.
+- Improve thread management and effect stopping.
+- Add a status panel showing the current colour, brightness and schedule. → done, see [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard)
+- Add authentication and regular updates for Kavita.
+- Configure automatic backups for the Kavita configuration and library.
 - Start the app as a systemd service that waits for time sync (and optionally add a DS3231 RTC module).
 
 ## Related projects
 
 - [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard): health dashboard for this lamp (done ✅). Reads the lamp's `/status` endpoint and shows its state.
-
 
 ## Security
 
