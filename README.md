@@ -187,6 +187,11 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Hardware and software debugging.
 - Soldering and connecting LED strips.
 - Technical documentation and project organisation.
+- - Why long `sleep()` calls drift when the system clock jumps, and how to poll the real clock instead.
+- Raspberry Pi has no RTC: after a power loss it boots with a stale time until NTP syncs.
+- Writing systemd services with `time-sync.target` and `systemd-time-wait-sync.service`.
+- Replacing `@reboot` cron jobs with proper services.
+- Diagnosing time issues with `timedatectl`, `journalctl -u systemd-timesyncd` and `uptime -s`.
 
 ## Problems encountered
 
