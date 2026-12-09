@@ -51,7 +51,7 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
 3. Flask serves a local web interface on port 5000.
 4. From a browser, you can send commands to turn the lamp on or off,
    adjust brightness, change colour or start the available modes.
-5. Two Python threads check the time and automatically start the sunrise at 06:45 and the sunset at 19:30.
+5. A single background loop checks the real system clock every 15 seconds and starts the sunrise at 06:45 and the sunset at 19:30 (within a 5-minute window, once per day).
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
    <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
