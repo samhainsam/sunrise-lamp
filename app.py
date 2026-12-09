@@ -4,7 +4,7 @@ app.py – Webserver + amanecer/atardecer automáticos.
 
 - Amanecer automático: todos los días a las 6:45, 30 min, luces quedan encendidas.
 - Atardecer automático: todos los días a las 19:30, 30 min, luces se apagan al final.
-- Webserver en http://127.0.0.1:5000 accesible desde el tailnet mediante Tailscale Serve con botones:
+- Webserver en http://127.0.0.1:5000 con botones:
     /on, /off, /sunrise, /sunset, /fun
 """
 
