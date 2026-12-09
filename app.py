@@ -48,29 +48,24 @@ def run_in_thread(func, *args, **kwargs):
     t.start()
     return t
 
-def wait_until(hour, minute):
-    """Espera hasta la próxima ocurrencia de hour:minute."""
-    now = datetime.now()
-    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    if now >= target:
-        target += timedelta(days=1)
-    seconds = (target - now).total_seconds()
-    time.sleep(seconds)
+last_run = {"sunrise": None, "sunset": None}
 
-def auto_sunrise_loop():
-    """Bucle que lanza el amanecer automático cada día."""
+def auto_loop():
     while True:
-        wait_until(AUTO_SUNRISE_HOUR, AUTO_SUNRISE_MINUTE)
-        print(f"[{datetime.now():%H:%M}] Lanzando amanecer automático.")
-        run_in_thread(sunrise_sequence, duration_sec=AUTO_SUNRISE_DURATION)
-
-def auto_sunset_loop():
-    """Bucle que lanza el atardecer automático cada día."""
-    while True:
-        wait_until(AUTO_SUNSET_HOUR, AUTO_SUNSET_MINUTE)
-        print(f"[{datetime.now():%H:%M}] Lanzando atardecer automático.")
-        run_in_thread(sunset_sequence, duration_sec=AUTO_SUNSET_DURATION)
+        now = datetime.now()
+        today = now.date()
+        for name, h, m, fn, dur in (
+            ("sunrise", AUTO_SUNRISE_HOUR, AUTO_SUNRISE_MINUTE, sunrise_sequence, AUTO_SUNRISE_DURATION),
+            ("sunset",  AUTO_SUNSET_HOUR,  AUTO_SUNSET_MINUTE,  sunset_sequence,  AUTO_SUNSET_DURATION),
+        ):
+            target = now.replace(hour=h, minute=m, second=0, microsecond=0)
+            if last_run[name] != today and target <= now < target + timedelta(minutes=5):
+                last_run[name] = today
+                run_in_thread(fn, duration_sec=dur)
+        time.sleep(15)
+        
 @app.route("/status")
+
 def status():
     now = datetime.now()
 
