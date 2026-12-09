@@ -212,10 +212,6 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 
 - [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard): health dashboard for this lamp (done ✅). Reads the lamp's `/status` endpoint and shows its state.
 
-## Future improvements
-
-- ~~Health dashboard~~ → done, see sunrise-status-dashboard
-- (nuevas ideas: RTC DS3231, systemd service, etc.)
 
 ## Security
 
