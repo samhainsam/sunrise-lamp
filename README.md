@@ -202,6 +202,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 5. Python did not allow dependencies to be installed directly without a
    virtual environment.
 6. The WS2812B library required additional hardware permissions.
+7. After unplugging the Pi, the automatic sunrise/sunset fired about 1.5 hours late.
    
 ## Applied solutions
 
