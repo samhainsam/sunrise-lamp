@@ -210,14 +210,14 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Add authentication to the web interface.
 - Move schedules and configuration values to a separate configuration file.
 - Improve thread management and effect stopping.
-- Add a status panel showing the current colour, brightness and schedule. → done, see [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard)
+- Add a status panel showing the current colour, brightness and schedule. → done ✅, see [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard)
 - Add authentication and regular updates for Kavita.
 - Configure automatic backups for the Kavita configuration and library.
 - Start the app as a systemd service that waits for time sync (and optionally add a DS3231 RTC module).
 
 ## Related projects
 
-- [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard): health dashboard for this lamp (done ✅). Reads the lamp's `/status` endpoint and shows its state.
+- [sunrise-status-dashboard](https://github.com/samhainsam/sunrise-status-dashboard): health dashboard for this lamp. Reads the lamp's `/status` endpoint and shows its state.
 
 ## Security
 
