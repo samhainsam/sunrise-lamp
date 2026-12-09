@@ -203,6 +203,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
    virtual environment.
 6. The WS2812B library required additional hardware permissions.
 7. After unplugging the Pi, the automatic sunrise/sunset fired about 1.5 hours late.
+8. Replaced the two long-sleep threads with one loop that compares the real clock every 15 s (`auto_loop`) and runs each event once per day.
    
 ## Applied solutions
 
@@ -212,7 +213,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Checked Kavita settings and access from the local network.
 - Created a Python virtual environment to install and isolate dependencies.
 - Reviewed user groups and hardware permissions for GPIO access.
-- [Add screenshots of the terminal, code or web interface]
+- Start the app as a systemd service that waits for time sync (and optionally add a DS3231 RTC module).
 
 ## Related projects
 
