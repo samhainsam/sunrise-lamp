@@ -208,7 +208,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Reviewed user groups and hardware permissions for GPIO access.
 - [Add screenshots of the terminal, code or web interface]
 
-  ## Security
+## Security
 
 The web server is intended for use on a private home network. It is not intended to be exposed directly to the Internet.
 
