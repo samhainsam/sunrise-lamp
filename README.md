@@ -27,10 +27,16 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 ## Hardware
 
 - Raspberry Pi 3 Model B+
-- LED strip WS2812B, 32 LEDs in four modules of 8 LEDs
-- Power supply 
-- Cables
+- WS2812B LED strip, 32 LEDs in four modules of 8 LEDs
+- External 5 V power supply (3 A recommended) for the LEDs
+- 74AHCT125 level shifter
+- 1000 µF electrolytic capacitor (6.3 V or higher)
+- 330–470 Ω resistor
+- Cables and soldering board
 - microSD card
+- External hard drive (for Kavita)
+
+The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
 <img width="300" height="400" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
 
