@@ -32,6 +32,9 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Cables
 - microSD card
 
+<img width="300" height="300" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
+
+
 The LED strip is connected to the GPIO18 of the Raspberry Pi.
 
 ## Software used
@@ -55,6 +58,7 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
 <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
+
 
 ## Wiring and electronics
 
