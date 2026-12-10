@@ -1,9 +1,12 @@
 """
 leds.py – Funciones de control de la tira WS2812B para:
+- Encender (Turn on)
+- Apagar (Turn off)
 - Amanecer (sunrise)
 - Atardecer (sunset)
 - Modo divertido (fun)
-- Encender / Apagar (on / off)
+- Modo cine (fun_theater)
+- Lectura (reading)
 """
 
 import time
