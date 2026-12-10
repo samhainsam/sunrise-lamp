@@ -39,7 +39,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 
 The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
-<img width="300" height="240" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
+<img width="300" height="300" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
 
 ## Software used
 
@@ -62,7 +62,6 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
 <img width="300" height="170" alt="cinema_mode" src="https://github.com/user-attachments/assets/9b1dec57-b33b-4529-8da3-4a547ffda12f" />
-<img width="280" height="149" alt="cinema_mode" src="https://github.com/user-attachments/assets/2eed54b4-767e-431a-9656-b7f716f71cb1" />
 
 *cinema mode*
 
@@ -191,8 +190,7 @@ The program writes its output to `app.log` and starts the web server.
    colour or start the available modes.
 5. Access Kavita from its local address to read your books.
 
-<img width="400" height="700" alt="IMG_9290" src="https://github.com/user-attachments/assets/cc8af8d5-3499-4e21-b885-d73a279f235c" />
-
+<img width="300" height="600" alt="IMG_9290" src="https://github.com/user-attachments/assets/cc8af8d5-3499-4e21-b885-d73a279f235c" />
 
 ## Automation
 
@@ -209,7 +207,7 @@ In addition to the lamp, I installed **Kavita** on the Raspberry Pi to create a 
 
 Kavita is configured to listen only on the Raspberry Pi’s local interface. Remote access can be provided through a private network solution, without exposing the service directly to the Internet.
 
-<img width="400" height="700" alt="IMG_9270" src="https://github.com/user-attachments/assets/e2d1c8c7-f806-4015-a4eb-5cb3c63e3b82" />
+<img width="300" height="600" alt="IMG_9270" src="https://github.com/user-attachments/assets/e2d1c8c7-f806-4015-a4eb-5cb3c63e3b82" />
 
 
 ## Project status
