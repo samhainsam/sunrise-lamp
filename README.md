@@ -113,10 +113,12 @@ sunrise-lamp/
 ├── app.py
 ├── leds.py
 ├── config.py
+├── start-server.sh
 ├── templates/
 │   └── index.html
 ├── README.md
-└── images/
+├── static/
+│   └── images
 ```
 
 ## Installation
@@ -161,29 +163,21 @@ schedules.
 
 ### 5. Run the lamp
 
-`rpi_ws281x` needs root access to the Pi's hardware, so the app is started with `sudo` and the virtual environment's Python:
+`rpi_ws281x` needs root access to the Pi's hardware, so the app is started with `sudo` and the virtual environment's own Python. The repository includes a launcher that does this and stops any previous instance first:
 
 ```bash
-#!/bin/bash
-cd /home/<user>/sunrise-lamp
-sudo /home/<user>/ws2812-env/bin/python3 /home/<user>/sunrise-lamp/app.py >> /home/<user>/sunrise-lamp/app.log 2>&1
-```
-
-To avoid two copies running at once, stop any previous one first:
-
-```bash
-sudo pkill -f sunrise-lamp/app.py
+chmod +x start-server.sh
+./start-server.sh
 ```
 
 Check that it is running and watch the log:
 
 ```bash
 pgrep -af app.py
-tail -f ~/sunrise-lamp/app.log
+tail -f app.log
 ```
 
-The program displays information in the terminal and starts the web server.
-
+The program writes its output to `app.log` and starts the web server.
 ## Use
 
 1. Connect the Raspberry Pi to its micro-USB power supply and the LED strip to its 5 V supply.
@@ -255,7 +249,7 @@ The Flask web interface, scheduled automation and all lighting modes have been t
 - Restarted the server and checked active processes.
 - Checked Kavita settings and access from the local network.
 - Created a Python virtual environment to install and isolate dependencies.
-- Run the app as root using the virtual environment's own Python (`sudo ~/ws2812-env/bin/python3 app.py`), via a `start-server.sh` script.
+- Run the app as root using the virtual environment's own Python, through the `start-server.sh` launcher.
 - Replaced the two long-sleep threads with one loop that compares the real clock every 15 s (`auto_loop`) and runs each event once per day.
 
 ## Future improvements
