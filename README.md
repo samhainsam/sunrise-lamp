@@ -39,7 +39,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 
 The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
-<img width="300" height="400" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
+<img width="300" height="300" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
 
 ## Software used
 
