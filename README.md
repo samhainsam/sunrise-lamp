@@ -61,7 +61,8 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 5. A single background loop checks the real system clock every 15 seconds and starts the sunrise at 06:45 and the sunset at 19:30 (within a 5-minute window, once per day).
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
-<img width="300" height="400" alt="cinema_mode" src="https://github.com/user-attachments/assets/9b1dec57-b33b-4529-8da3-4a547ffda12f" />
+<img width="300" height="170" alt="cinema_mode" src="https://github.com/user-attachments/assets/9b1dec57-b33b-4529-8da3-4a547ffda12f" />
+<img width="280" height="149" alt="cinema_mode" src="https://github.com/user-attachments/assets/2eed54b4-767e-431a-9656-b7f716f71cb1" />
 
 *cinema mode*
 
