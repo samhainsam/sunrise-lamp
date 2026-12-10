@@ -62,7 +62,7 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
 <img width="280" height="149" alt="cinema_mode" src="https://github.com/user-attachments/assets/9b1dec57-b33b-4529-8da3-4a547ffda12f" />
-
+*cinema mode*
 
 ## Wiring and electronics
 
