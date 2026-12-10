@@ -40,9 +40,6 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
 <img width="300" height="400" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
 
-
-The LED strip is connected to the GPIO18 of the Raspberry Pi.
-
 ## Software used
 
 - Raspberry Pi OS
