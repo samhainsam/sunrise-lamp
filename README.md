@@ -50,10 +50,6 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 - Terminal
 - Python virtual environment
 - Kavita, self-hosted digital library server
-  
-## Wiring and electronics
-
-The LED strip is powered by an external 5 V supply, and the data line goes through a 74AHCT125 level shifter.
 
 ## How it works
 
@@ -66,6 +62,10 @@ The LED strip is powered by an external 5 V supply, and the data line goes throu
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
 <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
+
+## Wiring and electronics
+
+The LED strip is powered by an external 5 V supply, and the data line goes through a 74AHCT125 level shifter.
 
 ### Current setup
 
