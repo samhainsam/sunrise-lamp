@@ -95,7 +95,8 @@ its own micro-USB power supply; only GND is shared with the LED supply.
 The 5 V of the LED supply is never connected to the Pi's 5 V pin: only GND is shared.
 
 <img width="500" height="350" alt="sunrise_lamp_schematic" src="https://github.com/user-attachments/assets/46dc6d59-4b5d-4ebf-8d1a-07033b7a52c2" />
-Wiring schematic
+
+- Wiring schematic
 
 ### Power-up order
 
