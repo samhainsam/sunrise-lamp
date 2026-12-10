@@ -50,6 +50,10 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 - Terminal
 - Python virtual environment
 - Kavita, self-hosted digital library server
+  
+## Wiring and electronics
+
+The LED strip is powered by an external 5 V supply, and the data line goes through a 74AHCT125 level shifter.
 
 ## How it works
 
@@ -93,7 +97,7 @@ The 5 V of the LED supply is never connected to the Pi's 5 V pin: only GND is sh
 
 <img width="500" height="350" alt="sunrise_lamp_schematic" src="https://github.com/user-attachments/assets/46dc6d59-4b5d-4ebf-8d1a-07033b7a52c2" />
 
-- Wiring schematic
+*Wiring schematic*
 
 ### Power-up order
 
@@ -157,17 +161,32 @@ schedules.
 
 ### 5. Run the lamp
 
+`rpi_ws281x` needs root access to the Pi's hardware, so the app is started with `sudo` and the virtual environment's Python:
+
 ```bash
-cd ~/sunrise-lamp
-source ~/ws2812-env/bin/activate
-python3 app.py
+#!/bin/bash
+cd /home/<user>/sunrise-lamp
+sudo /home/<user>/ws2812-env/bin/python3 /home/<user>/sunrise-lamp/app.py >> /home/<user>/sunrise-lamp/app.log 2>&1
+```
+
+To avoid two copies running at once, stop any previous one first:
+
+```bash
+sudo pkill -f sunrise-lamp/app.py
+```
+
+Check that it is running and watch the log:
+
+```bash
+pgrep -af app.py
+tail -f ~/sunrise-lamp/app.log
 ```
 
 The program displays information in the terminal and starts the web server.
 
 ## Use
 
-1. Connect the lamp to the power supply.
+1. Connect the Raspberry Pi to its micro-USB power supply and the LED strip to its 5 V supply.
 2. Wait for the Raspberry Pi to connect to the network.
 3. Open the lamp’s local web address in a browser.
 4. Use the controls to turn the lamp on or off, adjust brightness, change
@@ -199,8 +218,6 @@ Kavita is configured to listen only on the Raspberry Pi’s local interface. Rem
 
 The Flask web interface, scheduled automation and all lighting modes have been tested on the real hardware with the external 5 V supply and the 74AHCT125 level shifter.
 
-This issue is being investigated by reviewing GPIO and video group permissions.
-
 ## Learning
 
 - Basic Raspberry Pi OS administration from the terminal.
@@ -218,6 +235,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Writing systemd services with `time-sync.target` and `systemd-time-wait-sync.service`.
 - Replacing `@reboot` cron jobs with proper services.
 - Diagnosing time issues with `timedatectl`, `journalctl -u systemd-timesyncd` and `uptime -s`.
+- Why `rpi_ws281x` needs root, and why `sudo` ignores an activated virtual environment unless you call its Python directly.
 
 ## Problems encountered
 
@@ -227,7 +245,7 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 4. Kavita was not accessible from another device.
 5. Python did not allow dependencies to be installed directly without a
    virtual environment.
-6. The WS2812B library required additional hardware permissions.
+6. `ws2811_init failed with code -9 (Failed to create mailbox device)`: the WS2812B library needs root access to the Pi's hardware.
 7. After unplugging the Pi, the automatic sunrise/sunset fired about 1.5 hours late.
    
 ## Applied solutions
@@ -237,14 +255,11 @@ This issue is being investigated by reviewing GPIO and video group permissions.
 - Restarted the server and checked active processes.
 - Checked Kavita settings and access from the local network.
 - Created a Python virtual environment to install and isolate dependencies.
-- Reviewed user groups and hardware permissions for GPIO access.
+- Run the app as root using the virtual environment's own Python (`sudo ~/ws2812-env/bin/python3 app.py`), via a `start-server.sh` script.
 - Replaced the two long-sleep threads with one loop that compares the real clock every 15 s (`auto_loop`) and runs each event once per day.
 
 ## Future improvements
 
-- Add a 1000 µF capacitor across the LED strip power input.
-- Add a 330–470 Ω resistor in series with the LED data line.
-- Add a 74AHCT125 level shifter if required for reliable data transmission.
 - Add an HDC1080 temperature and humidity sensor.
 - Add authentication to the web interface.
 - Move schedules and configuration values to a separate configuration file.
