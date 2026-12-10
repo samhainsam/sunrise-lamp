@@ -54,7 +54,28 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
 5. A single background loop checks the real system clock every 15 seconds and starts the sunrise at 06:45 and the sunset at 19:30 (within a 5-minute window, once per day).
 6. Kavita is installed on the same Raspberry Pi so books can be accessed from other devices on the network.
 
-   <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
+<img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
+
+## Wiring and electronics
+
+The LED strip is powered by an external 5 V supply, and the data line goes
+through a 74AHCT125 level shifter.
+
+```text
+5 V supply (+) ── +5V strip ── VCC 74AHCT125
+5 V supply (–) ── GND strip ── GND 74AHCT125 ── 1OE ── GND Raspberry Pi
+
+GPIO18 ── 1A (74AHCT125)
+1Y (74AHCT125) ── 330–470 Ω ── DIN strip
+
++5V ── 1000 µF capacitor ── GND   (close to the strip power input)
+```
+
+DIN is the data input of the first LED in the strip. The Raspberry Pi keeps
+its own micro-USB power supply; only GND is shared with the LED supply.
+   
+<img width="300" height="300" alt="IMG_9315" src="https://github.com/user-attachments/assets/a2b2c06b-7bee-4a04-a49a-b460526f2156" />
+<img width="300" height="300" alt="IMG_9314" src="https://github.com/user-attachments/assets/d669c69b-48e7-4728-9b05-e5c80eb2d160" />
 
 ## Repository structure
 
