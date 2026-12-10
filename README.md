@@ -35,7 +35,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - 330–470 Ω resistor
 - Cables and soldering board
 - microSD card
-- External hard drive (for Kavita)
+- External hard drive for Kavita (connected only when adding new books).
 
 The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
@@ -116,9 +116,9 @@ sunrise-lamp/
 ├── start-server.sh
 ├── templates/
 │   └── index.html
-├── README.md
 ├── static/
-│   └── images
+│   └── images/
+└── README.md
 ```
 
 ## Installation
@@ -178,6 +178,7 @@ tail -f app.log
 ```
 
 The program writes its output to `app.log` and starts the web server.
+
 ## Use
 
 1. Connect the Raspberry Pi to its micro-USB power supply and the LED strip to its 5 V supply.
