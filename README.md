@@ -23,7 +23,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Color and brightness selection in standard mode.
 - Reading, relaxation, rainbow and theatre-chase modes.
 - Quick sunrise and sunset demos.
-- Kavita installation to access a personal book library from other devices on the network.
+- Kavita installation to access a personal book library.
   
 ## Hardware
 
