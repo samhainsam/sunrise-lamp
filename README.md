@@ -32,7 +32,7 @@ Create a lamp that simulates a gradual sunrise to facilitate the wake up, with r
 - Cables
 - microSD card
 
-<img width="300" height="300" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
+<img width="300" height="400" alt="IMG_9316" src="https://github.com/user-attachments/assets/7c2c4ea6-afbd-44d9-b91f-d787d88cd5f8" />
 
 
 The LED strip is connected to the GPIO18 of the Raspberry Pi.
