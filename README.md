@@ -66,10 +66,7 @@ The LED strip is connected to the GPIO18 of the Raspberry Pi.
 <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
 
 
-## Wiring and electronics
-
-The LED strip is powered by an external 5 V supply, and the data line goes
-through a 74AHCT125 level shifter.
+### Current setup
 
 ```text
 5 V supply (+) ── +5V strip ── VCC 74AHCT125
@@ -81,8 +78,27 @@ GPIO18 ── 1A (74AHCT125)
 +5V ── 1000 µF capacitor ── GND   (close to the strip power input)
 ```
 
+### Why each connection exists
+
+| Connection | Reason |
+|---|---|
+| Common GND | The data signal is a voltage measured against a reference. All devices must share the same ground. |
+| Separate 5 V supply for the strip | 32 LEDs can draw about 2 A, more than the Pi should supply. The Pi keeps its own micro-USB power supply. |
+| 74AHCT125 between GPIO18 and DIN | The Pi outputs 3.3 V logic, while WS2812B expects a high level close to 5 V. The chip shifts the signal. |
+| 330–470 Ω resistor on DIN | Limits current spikes and protects the first LED's data input. |
+| 1000 µF capacitor across 5 V and GND | Absorbs the inrush current when the LEDs turn on. Observe polarity. |
+| 1OE tied to GND | Keeps the buffer output permanently enabled. |
+
 DIN is the data input of the first LED in the strip. The Raspberry Pi keeps
 its own micro-USB power supply; only GND is shared with the LED supply.
+
+The 5 V of the LED supply is never connected to the Pi's 5 V pin: only GND is shared.
+
+![Wiring schematic](images/sunrise_lamp_schematic.png)
+
+### Power-up order
+
+Connect GND first, then 5 V, and finally the data line.
    
 <img width="300" height="300" alt="IMG_9315" src="https://github.com/user-attachments/assets/a2b2c06b-7bee-4a04-a49a-b460526f2156" />
 <img width="300" height="300" alt="IMG_9314" src="https://github.com/user-attachments/assets/d669c69b-48e7-4728-9b05-e5c80eb2d160" />
@@ -182,7 +198,9 @@ Kavita is configured to listen only on the Raspberry Pi’s local interface. Rem
 
 ## Project status
 
-The Flask web interface and scheduled automation have been tested.
+The Flask web interface, scheduled automation and all lighting modes have
+been tested on the real hardware with the external 5 V supply and
+74AHCT125 level shifter.
 
 The WS2812B LED control requires additional hardware permissions. The
 following error was observed:
