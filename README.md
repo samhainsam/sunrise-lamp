@@ -93,7 +93,8 @@ DIN is the data input of the first LED in the strip. The Raspberry Pi keeps
 its own micro-USB power supply; only GND is shared with the LED supply.
 
 The 5 V of the LED supply is never connected to the Pi's 5 V pin: only GND is shared.
-<img width="2085" height="1185" alt="sunrise_lamp_schematic" src="https://github.com/user-attachments/assets/46dc6d59-4b5d-4ebf-8d1a-07033b7a52c2" />
+
+<img width="400" height="500" alt="sunrise_lamp_schematic" src="https://github.com/user-attachments/assets/46dc6d59-4b5d-4ebf-8d1a-07033b7a52c2" />
 Wiring schematic
 
 ### Power-up order
