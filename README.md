@@ -198,16 +198,7 @@ Kavita is configured to listen only on the Raspberry Pi’s local interface. Rem
 
 ## Project status
 
-The Flask web interface, scheduled automation and all lighting modes have
-been tested on the real hardware with the external 5 V supply and
-74AHCT125 level shifter.
-
-The WS2812B LED control requires additional hardware permissions. The
-following error was observed:
-
-```text
-ws2811_init failed with code -9 (Failed to create mailbox device)
-```
+The Flask web interface, scheduled automation and all lighting modes have been tested on the real hardware with the external 5 V supply and the 74AHCT125 level shifter.
 
 This issue is being investigated by reviewing GPIO and video group permissions.
 
