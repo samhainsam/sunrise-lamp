@@ -63,7 +63,6 @@ The LED data line uses GPIO18 (physical pin 12) of the Raspberry Pi.
 
 <img width="300" height="300" alt="IMG_9051" src="https://github.com/user-attachments/assets/7b18b843-b540-4b91-b3fa-37beca92fa3c" />
 
-
 ### Current setup
 
 ```text
@@ -269,7 +268,7 @@ For remote access, the service can be made available through a private network s
 
 Project developed mainly by samhainsam.
 
-Thanks to [my husband](https://github.com/idrode) for his support in soldering and connecting properly into the GPIO's the first batch.
+Thanks to [my husband](https://github.com/idrode) for his support in connecting properly all the cables in the electric schematic. 
 
 ## Project story
 
