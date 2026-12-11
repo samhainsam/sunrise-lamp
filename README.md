@@ -285,7 +285,8 @@ Thanks to [my husband](https://github.com/idrode) for his support in connecting 
 
 You can read more about the process and see additional photos here:
 
-[Another day, another project — Ko-fi](https://ko-fi.com/post/woooo-woooo-Im-excited-M8P528U65T)
+Another day, another project [Ko-fi](https://ko-fi.com/post/woooo-woooo-Im-excited-M8P528U65T) and [Stacker News](https://stacker.news/items/1596388)
+[It's alive... IT'S ALIVE! My sunrise lamp is here! [Stacker News](https://stacker.news/items/1629269) and [Ko-fi](https://ko-fi.com/post/ITS-ALIVE-ITS-ALLIIIIIIIIIIVE-C5U12C67XE)
 
 ## Credits
 
